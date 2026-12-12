@@ -67,10 +67,23 @@ The training ran for 44 of the 100 planned epochs. The weights in `TabelaTanıma
 
 ## Usage
 
+The model is also available on Hugging Face: [TolgaTopaloglu/TabelaTanima](https://huggingface.co/TolgaTopaloglu/TabelaTanima) (smaller file, optimizer state removed).
+
 ```python
 from ultralytics import YOLO
 
 model = YOLO("TabelaTanıma.pt")
+model.predict("image.jpg", imgsz=1024, save=True)
+```
+
+Or download it from Hugging Face:
+
+```python
+from huggingface_hub import hf_hub_download
+from ultralytics import YOLO
+
+path = hf_hub_download("TolgaTopaloglu/TabelaTanima", "TabelaTanıma.pt")
+model = YOLO(path)
 model.predict("image.jpg", imgsz=1024, save=True)
 ```
 
