@@ -17,7 +17,7 @@ This project is a deep learning-based object detection system that detects traff
 
 ## Training
 
-The model was fine-tuned from the pretrained `yolo11s.pt` on Google Colab (GPU).
+The model was fine-tuned from the pretrained `yolo11s.pt` on Google Colab (GPU) with Ultralytics 8.4.92 (training run of 12.07.2026).
 
 ```python
 from ultralytics import YOLO
@@ -51,20 +51,18 @@ results = model.train(
 
 ## Results
 
-Validation metrics at the last epoch of the training run shown below (19 epochs; approximate values read from the curves):
+The training ran for 44 of the 100 planned epochs. The weights in `TabelaTanıma.pt` come from epoch 44, which is also the epoch with the best validation fitness (mAP50-95). Validation metrics stored in the checkpoint:
 
 | Metric | Value |
 |---|---|
-| Precision | ≈ 0.90 |
-| Recall | ≈ 0.93 |
-| mAP50 | ≈ 0.95 |
-| mAP50-95 | ≈ 0.76 |
+| Precision | 0.907 |
+| Recall | 0.926 |
+| mAP50 | 0.943 |
+| mAP50-95 | 0.740 |
 
-<img width="1000" height="500" alt="Precision, recall and mAP per epoch" src="https://github.com/user-attachments/assets/9acc8e60-7956-4dbe-81db-9c89037b31db" />
+![Precision, recall and mAP per epoch](results/metrics.png)
 
-<img width="1500" height="500" alt="Train and validation losses per epoch" src="https://github.com/user-attachments/assets/13d12cf2-0565-46a9-b33f-09ced6f2a399" />
-
-<img width="3000" height="2250" alt="Confusion matrix" src="https://github.com/user-attachments/assets/53cdfd1a-8ff1-4cec-a414-58e62b212c68" />
+![Train and validation losses per epoch](results/losses.png)
 
 ## Usage
 
@@ -79,6 +77,7 @@ model.predict("image.jpg", imgsz=1024, save=True)
 
 | File | Description |
 |---|---|
-| `TabelaTanıma.pt` | Trained weights (`best.pt` from training) |
+| `TabelaTanıma.pt` | Trained weights (12.07.2026 run, epoch 44; includes optimizer state, ~54 MB) |
+| `results/*.png` | Training curves of this run |
 | `Çıktı*.png/jpg` | Sample detection outputs |
 | `requirements.txt` | Python dependencies |
