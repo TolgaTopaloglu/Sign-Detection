@@ -1,6 +1,6 @@
 # Sign Detection with YOLO11
 
-This project is a deep learning-based object detection system that detects traffic and street signs using a model trained with Ultralytics YOLO11. The model was trained on a dataset imported from Roboflow containing 7,796 images across 26 classes. The trained model is used in Python for inference on images to identify and localize signs using bounding box predictions. The main goal of this project is to demonstrate a real-world application of object detection using a custom-trained dataset.
+This project is a deep learning-based object detection system that detects traffic and street signs using a model trained with Ultralytics YOLO11. The model was trained on a dataset imported from Roboflow containing 9,794 images across 26 classes. The trained model is used in Python for inference on images to identify and localize signs using bounding box predictions. The main goal of this project is to demonstrate a real-world application of object detection using a custom-trained dataset.
 
 ## Objectives
 - Train a custom object detection model for sign recognition.
@@ -10,10 +10,11 @@ This project is a deep learning-based object detection system that detects traff
 - Build a simple and efficient Python-based pipeline.
 
 ## Dataset
-- **Name:** TabelaTanıma
-- **Source:** [Roboflow Universe](https://universe.roboflow.com/deneme-o9iiw/tabelatanima-jg4kg/dataset/1)
-- **Size:** 7,796 images, 26 classes
+- **Name:** TabelaTanıma(12.07.2026)
+- **Source:** [Roboflow Universe](https://universe.roboflow.com/deneme-o9iiw/tabelatanima-12-07-2026-4q8ys/dataset/1) (version 1)
+- **Size:** 9,794 images, 26 classes
 - **Format:** YOLO
+- **License:** CC BY 4.0
 
 ## Training
 
